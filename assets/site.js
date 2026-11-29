@@ -1,5 +1,5 @@
 (function(){
-  var demos=[{u:"example-restaurant.co.uk",n:"Example restaurant",h:"Fresh food, ordered in two taps.",p:"A sample ordering layout. Not a Mortify client.",b:"Order now",a:"#c8442b",c:"#fff1e6",d:"#f0a35e"},{u:"example-homes.co.uk",n:"Example estate agent",h:"Find the right home faster.",p:"A sample listings layout. Not a Mortify client.",b:"Search homes",a:"#0f6b5c",c:"#e6f5f1",d:"#7fd1b8"},{u:"example-clinic.co.uk",n:"Example clinic",h:"Book care without the phone tag.",p:"A sample enquiry layout. Not a Mortify client.",b:"Book a visit",a:"#2d4fd6",c:"#e8eefc",d:"#8fb0ff"}];
+  var demos=[{u:"example-restaurant.co.uk",n:"Example restaurant",h:"Fresh food, ordered in two taps.",p:"Seasonal menus, table booking and takeaway in one place.",b:"Order now",a:"#c8442b",c:"#fff1e6",d:"#f0a35e"},{u:"example-homes.co.uk",n:"Example estate agent",h:"Find the right home faster.",p:"New listings, clear photos and a simple way to book a viewing.",b:"Search homes",a:"#0f6b5c",c:"#e6f5f1",d:"#7fd1b8"},{u:"example-clinic.co.uk",n:"Example clinic",h:"Book care without the phone tag.",p:"Appointments, repeat visits and answers when you need them.",b:"Book a visit",a:"#2d4fd6",c:"#e8eefc",d:"#8fb0ff"}];
   var tabs=document.getElementById("tabs");
   if(tabs){
     var names=["Restaurant","Property","Clinic"],k=0,timer;
@@ -46,4 +46,27 @@
       location.href="mailto:hello@mortify.co.uk?subject="+encodeURIComponent(f.dataset.subject)+"&body="+encodeURIComponent(lines.join("\n"));
     };
   });
+  var header=document.querySelector("header");
+  var menuBtn=document.querySelector(".menu-btn");
+  var nav=document.getElementById("site-nav");
+  if(header&&menuBtn&&nav){
+    function setOpen(open){
+      header.classList.toggle("is-open",open);
+      menuBtn.setAttribute("aria-expanded",open?"true":"false");
+      menuBtn.textContent=open?"Close":"Menu";
+    }
+    menuBtn.addEventListener("click",function(){
+      setOpen(menuBtn.getAttribute("aria-expanded")!=="true");
+    });
+    document.addEventListener("keydown",function(e){
+      if(e.key==="Escape") setOpen(false);
+    });
+    nav.addEventListener("click",function(e){
+      if(e.target.tagName==="A"&&window.matchMedia("(max-width:900px)").matches) setOpen(false);
+    });
+    var mq=window.matchMedia("(min-width:901px)");
+    function onMq(e){if(e.matches) setOpen(false)}
+    if(mq.addEventListener) mq.addEventListener("change",onMq);
+    else if(mq.addListener) mq.addListener(onMq);
+  }
 })();
