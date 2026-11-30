@@ -38,6 +38,22 @@
     flt.onclick=function(e){if(e.target.tagName==="BUTTON")ports(e.target.textContent)};
     ports("All");
   }
+  var blog=document.getElementById("blogflt");
+  if(blog){
+    function applyBlog(f){
+      [].forEach.call(document.querySelectorAll(".blog-grid [data-category]"),function(card){
+        card.hidden=f!=="all"&&card.dataset.category!==f;
+      });
+      [].forEach.call(blog.querySelectorAll("button"),function(b){
+        b.setAttribute("aria-pressed",b.dataset.blogFilter===f?"true":"false");
+      });
+    }
+    blog.onclick=function(e){
+      var b=e.target.closest("button");
+      if(b&&b.dataset.blogFilter) applyBlog(b.dataset.blogFilter);
+    };
+    applyBlog("all");
+  }
   [].forEach.call(document.querySelectorAll("form[data-subject]"),function(f){
     f.onsubmit=function(e){
       e.preventDefault();
