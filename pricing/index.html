@@ -30,7 +30,12 @@
 </div>
 <div class="two" style="margin-top:72px">
 <div><h2>Plan your project.</h2><p class="sub">Tell us what you are considering. We confirm scope and a fixed quote after discovery.</p></div>
-<form data-subject="Project enquiry" id="q">
+<form action="https://formsubmit.co/chris@mortify.co.uk" method="post" data-subject="Project enquiry" id="q">
+<input type="hidden" name="_subject" value="Project enquiry">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://mortify.co.uk/pricing/?sent=1">
+<label class="hp">Leave this empty<input name="_honey" tabindex="-1" autocomplete="off"></label>
 <div class="pick" id="qpick">
 <label><input type="checkbox" name="Interest" value="Website">Website</label>
 <label><input type="checkbox" name="Interest" value="Booking system">Booking system</label>
@@ -42,7 +47,7 @@
 <label>Your email<input name="Email" type="email" required></label>
 <label>Anything else<textarea name="Notes" placeholder="Optional"></textarea></label>
 <button class="btn" type="submit">Turn this into an enquiry</button>
-<p class="note">This opens your email app. It does not send by itself.</p>
+<p class="note" data-form-status role="status"></p>
 </form>
 </div>
 <div class="two" style="margin-top:72px">
