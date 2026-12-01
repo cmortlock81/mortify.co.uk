@@ -59,14 +59,14 @@
     Object.keys(payload).forEach(function(k){
       if(k.charAt(0)!=="_"&&payload[k]) lines.push(k+": "+payload[k]);
     });
-    return "mailto:hello@mortify.co.uk?subject="+encodeURIComponent(f.dataset.subject)+"&body="+encodeURIComponent(lines.join("\n"));
+    return "mailto:chris@mortify.co.uk?subject="+encodeURIComponent(f.dataset.subject)+"&body="+encodeURIComponent(lines.join("\n"));
   }
   function enquiryFailed(status,href){
     status.textContent="That did not send. Email ";
     var a=document.createElement("a");
     a.className="l";
     a.href=href;
-    a.textContent="hello@mortify.co.uk";
+    a.textContent="chris@mortify.co.uk";
     status.appendChild(a);
     status.appendChild(document.createTextNode(" instead."));
   }
@@ -92,7 +92,7 @@
       payload._url=location.href;
       if(button) button.disabled=true;
       if(status) status.textContent="Sending\u2026";
-      fetch("https://formsubmit.co/ajax/hello@mortify.co.uk",{
+      fetch("https://formsubmit.co/ajax/chris@mortify.co.uk",{
         method:"POST",
         headers:{"Content-Type":"application/json","Accept":"application/json"},
         body:JSON.stringify(payload)
