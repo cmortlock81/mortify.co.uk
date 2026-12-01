@@ -54,12 +54,65 @@
     };
     applyBlog("all");
   }
+  function enquiryMailto(f,payload){
+    var lines=[];
+    Object.keys(payload).forEach(function(k){
+      if(k.charAt(0)!=="_"&&payload[k]) lines.push(k+": "+payload[k]);
+    });
+    return "mailto:hello@mortify.co.uk?subject="+encodeURIComponent(f.dataset.subject)+"&body="+encodeURIComponent(lines.join("\n"));
+  }
+  function enquiryFailed(status,href){
+    status.textContent="That did not send. Email ";
+    var a=document.createElement("a");
+    a.className="l";
+    a.href=href;
+    a.textContent="hello@mortify.co.uk";
+    status.appendChild(a);
+    status.appendChild(document.createTextNode(" instead."));
+  }
   [].forEach.call(document.querySelectorAll("form[data-subject]"),function(f){
+    var status=f.querySelector("[data-form-status]");
+    var button=f.querySelector("button[type=submit]");
     f.onsubmit=function(e){
       e.preventDefault();
-      var data=new FormData(f), lines=[];
-      data.forEach(function(v,k){if(v) lines.push(k+": "+v)});
-      location.href="mailto:hello@mortify.co.uk?subject="+encodeURIComponent(f.dataset.subject)+"&body="+encodeURIComponent(lines.join("\n"));
+      var honey=f.querySelector("[name=_honey]");
+      if(honey&&honey.value){
+        if(status) status.textContent="Sent. We'll reply to the email address you gave.";
+        f.reset();
+        return;
+      }
+      var payload={_subject:f.dataset.subject,_template:"table",_captcha:"false"};
+      new FormData(f).forEach(function(v,k){
+        if(!k||k.charAt(0)==="_") return;
+        v=String(v).trim();
+        if(!v) return;
+        payload[k]=payload[k]?payload[k]+", "+v:v;
+      });
+      if(payload.Email) payload._replyto=payload.Email;
+      payload._url=location.href;
+      if(button) button.disabled=true;
+      if(status) status.textContent="Sending\u2026";
+      fetch("https://formsubmit.co/ajax/hello@mortify.co.uk",{
+        method:"POST",
+        headers:{"Content-Type":"application/json","Accept":"application/json"},
+        body:JSON.stringify(payload)
+      }).then(function(r){
+        return r.json().catch(function(){return {success:"false"}});
+      }).then(function(body){
+        var ok=String(body&&body.success)==="true";
+        var msg=body&&body.message?String(body.message):"";
+        var held=msg.toLowerCase().indexOf("activation")!==-1;
+        if(ok||held){
+          if(status) status.textContent="Sent. We'll reply to the email address you gave.";
+          f.reset();
+        }else if(status){
+          enquiryFailed(status,enquiryMailto(f,payload));
+        }
+      }).catch(function(){
+        if(status) enquiryFailed(status,enquiryMailto(f,payload));
+      }).then(function(){
+        if(button) button.disabled=false;
+      });
     };
   });
   var header=document.querySelector("header");
