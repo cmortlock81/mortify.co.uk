@@ -112,7 +112,7 @@ textarea{min-height:110px;resize:vertical}
 .mon-item .time{font-size:13px;color:var(--mute);text-align:right;min-width:110px}
 
 /* Mobile header: Menu + visible Contact. Desktop nav is unchanged. */
-.hp{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0
+.hp{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .nav-tools{display:none}
 .nav-contact{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--accent);color:#fff;font:600 15px var(--body);text-decoration:none;white-space:nowrap}
 .menu-btn{appearance:none;-webkit-appearance:none;min-width:44px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 15px var(--body);cursor:pointer;box-shadow:inset 0 0 0 2px var(--line)}
