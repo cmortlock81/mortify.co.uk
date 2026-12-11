@@ -138,4 +138,24 @@
     if(mq.addEventListener) mq.addEventListener("change",onMq);
     else if(mq.addListener) mq.addListener(onMq);
   }
+  var mon=document.getElementById("monitor");
+  if(mon){
+    var items=[].slice.call(mon.querySelectorAll("[data-check]"));
+    function set(it,state){
+      var dot=it.querySelector(".dot");
+      var time=it.querySelector(".time");
+      var now=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+      dot.className="dot";
+      if(state==="ok"){dot.classList.add("ok");dot.setAttribute("aria-label","OK");time.textContent="OK · "+now;}
+      else if(state==="down"){dot.classList.add("down");dot.setAttribute("aria-label","Down");time.textContent="Down · "+now;}
+      else{dot.classList.add("unknown");dot.setAttribute("aria-label","Unable to check");time.textContent="–";}
+    }
+    items.forEach(function(it){set(it,"unknown");});
+    function check(){items.forEach(function(it){
+      var path=it.getAttribute("data-check");
+      fetch(path,{method:"HEAD",cache:"no-store"}).then(function(r){set(it,r.ok?"ok":"down");}).catch(function(){set(it,"unknown");});
+    });}
+    check();
+    setInterval(check,60000);
+  }
 })();
