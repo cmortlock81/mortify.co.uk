@@ -141,19 +141,35 @@
   var mon=document.getElementById("monitor");
   if(mon){
     var items=[].slice.call(mon.querySelectorAll("[data-check]"));
+    var note=document.getElementById("mon-note");
+    function timeNow(){return new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});}
     function set(it,state){
       var dot=it.querySelector(".dot");
       var time=it.querySelector(".time");
-      var now=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+      var now=timeNow();
       dot.className="dot";
       if(state==="ok"){dot.classList.add("ok");dot.setAttribute("aria-label","OK");time.textContent="OK · "+now;}
       else if(state==="down"){dot.classList.add("down");dot.setAttribute("aria-label","Down");time.textContent="Down · "+now;}
       else{dot.classList.add("unknown");dot.setAttribute("aria-label","Unable to check");time.textContent="–";}
+      if(note) note.textContent="Last checked: "+now;
+    }
+    function isCrossOrigin(url){
+      try{return new URL(url,location.href).origin!==location.origin;}catch(e){return false;}
     }
     items.forEach(function(it){set(it,"unknown");});
     function check(){items.forEach(function(it){
       var path=it.getAttribute("data-check");
-      fetch(path,{method:"HEAD",cache:"no-store"}).then(function(r){set(it,r.ok?"ok":"down");}).catch(function(){set(it,"unknown");});
+      if(isCrossOrigin(path)){
+        /* Cross-origin portal. Prefer a readable CORS response (accurate
+           status). If a network-level failure occurs (portal host has no
+           CORS headers yet), fall back to an opaque no-cors probe:
+           a resolved response means the host answered. */
+        fetch(path,{cache:"no-store"}).then(function(r){set(it,r.ok?"ok":"down");}).catch(function(){
+          fetch(path,{mode:"no-cors",cache:"no-store"}).then(function(){set(it,"ok");}).catch(function(){set(it,"down");});
+        });
+      }else{
+        fetch(path,{cache:"no-store"}).then(function(r){set(it,r.ok?"ok":"down");}).catch(function(){set(it,"unknown");});
+      }
     });}
     check();
     setInterval(check,60000);
