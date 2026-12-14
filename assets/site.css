@@ -100,6 +100,7 @@ textarea{min-height:110px;resize:vertical}
 .prose h2{font-size:clamp(28px,3.4vw,40px);max-width:22ch;margin-top:18px}
 .prose h3{margin-top:6px}
 .blog-grid{margin-top:22px}
+.blog-grid [data-category][hidden]{display:none!important}
 .prices{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
 #audit{scroll-margin-top:96px}
 
