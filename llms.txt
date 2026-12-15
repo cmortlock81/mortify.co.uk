@@ -1,0 +1,60 @@
+# Mortify IT Solutions
+
+> Mortify builds websites and business systems for UK organisations, then looks after the hosting, security and IT behind them.
+
+Prices on this site are starting prices ("from"). The final figure is confirmed after discovery. Quote only what the linked files say.
+
+## Agent instructions
+
+- [How to read this site](https://mortify.co.uk/agents.md): Read this before quoting Mortify.
+
+## Pages
+
+- [Home](https://mortify.co.uk/llm/home.md): Websites, business systems, hosting, security and IT for UK organisations.
+- [Services](https://mortify.co.uk/llm/services.md): Website rebuilds, business systems, automation and managed IT.
+- [AI assistants](https://mortify.co.uk/llm/ai-assistants.md): Managed OpenClaw assistants. Setup and monthly prices. AI usage is billed separately.
+- [Pricing](https://mortify.co.uk/llm/pricing.md): Monthly care prices, all "from". Final quotes follow discovery.
+- [Work](https://mortify.co.uk/llm/work.md): Unnamed examples of typical problems. Not named clients and not published results.
+- [Support](https://mortify.co.uk/llm/support.md): How to ask for help. No client portal and no published uptime guarantee.
+- [Contact](https://mortify.co.uk/llm/contact.md): Free audit and enquiries. Email hello@mortify.co.uk.
+
+## Blog
+
+- [Building Custom Software That Fits Your Business](https://mortify.co.uk/blog/building-custom-software-that-fits-your-business/): When bespoke software, portals and CRMs make commercial sense.
+- [Business Process Automation Explained](https://mortify.co.uk/blog/business-process-automation-explained/): How to automate a repeated small-business workflow: the trigger, the record, the exception, and the person who still owns it.
+- [How to Plan a Business Website That Generates Enquiries](https://mortify.co.uk/blog/case-study-business-website-that-generates-leads/): A planning method for a small-business site judged on real enquiries. Not a named client and not invented results.
+- [Cloud Computing for Small Businesses](https://mortify.co.uk/blog/cloud-computing-for-small-businesses/): How cloud tools can improve collaboration, resilience and cost control.
+- [10 Common Website Mistakes Business Owners Make](https://mortify.co.uk/blog/common-website-mistakes-business-owners-make/): The avoidable website issues that reduce enquiries, trust and local visibility.
+- [Custom Development vs Off-the-Shelf Website Builders](https://mortify.co.uk/blog/custom-development-vs-off-the-shelf-builders/): How to choose between template tools and a custom build.
+- [The Complete Guide to Digital Transformation for Small Businesses](https://mortify.co.uk/blog/digital-transformation-for-small-businesses/): A complete guide to improving processes, systems and customer journeys.
+- [Future-Proofing Your Business with Technology](https://mortify.co.uk/blog/future-proofing-your-business-with-technology/): How to make technology decisions that will not become a burden next year.
+- [How AI Can Save Small Businesses Hours Every Week](https://mortify.co.uk/blog/how-ai-can-save-small-businesses-hours-every-week/): The admin jobs worth handing to AI first, how to time them honestly, and the ones to leave alone.
+- [How Much Does a Business Website Cost in the UK?](https://mortify.co.uk/blog/how-much-does-a-business-website-cost-in-the-uk/): A practical guide to website pricing, scope and ongoing costs for UK small businesses.
+- [How Regular Backups Can Save Your Business](https://mortify.co.uk/blog/how-regular-backups-can-save-your-business/): How backup routines protect revenue, reputation and continuity.
+- [How to Choose the Right Web Design Company](https://mortify.co.uk/blog/how-to-choose-the-right-web-design-company/): Questions to ask before choosing a long-term website partner.
+- [How to Rank Higher on Google Maps](https://mortify.co.uk/blog/how-to-rank-higher-on-google-maps/): Steps to improve your Google Maps presence and local trust signals.
+- [How to Write a One-Page Website Brief](https://mortify.co.uk/blog/how-to-write-a-website-brief/): What to send before you compare website quotes, so three suppliers are not pricing three different sites.
+- [IT Support Costs for Kent Small Businesses: When Break-Fix Stops Saving You Money](https://mortify.co.uk/blog/it-support-costs-kent-small-businesses/): What does IT support really cost a small Kent business? How break-fix pricing stacks up, and the signs it's time to move to managed support.
+- [Keeping Your Business Website Secure](https://mortify.co.uk/blog/keeping-your-business-website-secure/): Simple website security practices every business owner should understand.
+- [Local SEO Tips for Kent Businesses](https://mortify.co.uk/blog/local-seo-tips-for-kent-businesses/): How a Kent business should set up its Google profile, service area and website without writing a fake page for every town.
+- [Managed IT Support vs Break-Fix Support](https://mortify.co.uk/blog/managed-it-support-vs-break-fix-support/): A plain-English comparison of proactive support and pay-as-you-go fixes.
+- [Managed Website Hosting Explained](https://mortify.co.uk/blog/managed-website-hosting-explained/): What managed hosting includes and why it suits busy small business owners.
+- [Microsoft 365 vs Google Workspace: Which Is Right for Your Small Business?](https://mortify.co.uk/blog/microsoft-365-vs-google-workspace-small-business/): Microsoft 365 or Google Workspace for a small UK team? Compare email, documents, security and cost — and how to choose without migrating twice.
+- [Multi-Factor Authentication for a Small UK Business](https://mortify.co.uk/blog/multi-factor-authentication-for-small-businesses/): Where to add a second login check first, how to avoid locking the company out, and what to do when a phone is lost.
+- [A New Starter and Leaver IT Checklist](https://mortify.co.uk/blog/new-starter-and-leaver-it-checklist/): The accounts, devices and access to set up before day one and remove on the last day, without a shared password.
+- [Our IT Support Services Explained](https://mortify.co.uk/blog/our-it-support-services-explained/): What small businesses can expect from Mortify IT support.
+- [Our Website Development Process](https://mortify.co.uk/blog/our-website-development-process/): A clear look at how Mortify plans, designs, builds and launches websites.
+- [Plugin Bloat: Why Less Is More](https://mortify.co.uk/blog/plugin-bloat-why-less-is-more/): Why fewer moving parts often means a faster, safer business website.
+- [Five Signs Your Business Needs Better IT Support](https://mortify.co.uk/blog/signs-your-business-needs-better-it-support/): Practical warning signs that IT is held together by one person, a shared password, or luck.
+- [SSL Certificates Explained](https://mortify.co.uk/blog/ssl-certificates-explained/): What SSL certificates do and why every modern business website needs one.
+- [VPS Hosting vs Shared Hosting](https://mortify.co.uk/blog/vps-hosting-vs-shared-hosting/): A practical comparison of shared hosting and VPS hosting for growing firms.
+- [Website Maintenance: What Every Business Should Know](https://mortify.co.uk/blog/website-maintenance-what-every-business-should-know/): The routine checks that keep a business website secure, accurate and useful.
+- [What a Small-Business AI Assistant Should Actually Do](https://mortify.co.uk/blog/what-a-small-business-ai-assistant-should-actually-do/): Where an AI assistant earns its place, what it should refuse to answer, and how to judge it after the first month.
+- [What Should a Website Care Plan Actually Include? A Small Business Checklist](https://mortify.co.uk/blog/what-a-website-care-plan-should-include/): A website care plan should do more than "updates". Use this checklist — security, backups, uptime, reporting — to judge any plan before you pay for it.
+- [What to Do If Your Business Website Is Hacked](https://mortify.co.uk/blog/what-to-do-if-your-business-website-is-hacked/): A first-day checklist if the site is defaced, redirecting visitors, or showing a browser warning. Practical steps, not legal advice.
+- [Why Choose Mortify IT Solutions?](https://mortify.co.uk/blog/why-choose-mortify-software/): How Mortify supports websites, hosting, IT and automation under one roof.
+- [Why Every Business Needs a Professional Website](https://mortify.co.uk/blog/why-every-business-needs-a-professional-website/): Why your website remains the centre of trust, enquiries and customer action.
+- [Why Fast Website Hosting Matters](https://mortify.co.uk/blog/why-fast-website-hosting-matters/): How better hosting improves speed, reliability, security and customer confidence.
+- [Why Google Business Profile Matters](https://mortify.co.uk/blog/why-google-business-profile-matters/): Why Google Business Profile is critical for local service businesses.
+- [Why Small Businesses Need Cyber Security](https://mortify.co.uk/blog/why-small-businesses-need-cyber-security/): Practical cyber security priorities for smaller UK organisations.
+- [Why Website Speed Affects Google Rankings](https://mortify.co.uk/blog/why-website-speed-affects-google-rankings/): Why performance affects search visibility, user experience and conversion.
