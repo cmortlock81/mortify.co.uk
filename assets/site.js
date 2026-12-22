@@ -92,13 +92,17 @@
       payload._url=location.href;
       if(button) button.disabled=true;
       if(status) status.textContent="Sending\u2026";
+      var ctrl=new AbortController();
+      var timer=setTimeout(function(){ctrl.abort();},10000);
       fetch("https://formsubmit.co/ajax/chris@mortify.co.uk",{
         method:"POST",
         headers:{"Content-Type":"application/json","Accept":"application/json"},
-        body:JSON.stringify(payload)
+        body:JSON.stringify(payload),
+        signal:ctrl.signal
       }).then(function(r){
-        return r.json().catch(function(){return {success:"false"}});
+        return r.json().catch(function(){return {success:"false"}};
       }).then(function(body){
+        clearTimeout(timer);
         var ok=String(body&&body.success)==="true";
         var msg=body&&body.message?String(body.message):"";
         var held=msg.toLowerCase().indexOf("activation")!==-1;
@@ -108,7 +112,14 @@
         }else if(status){
           enquiryFailed(status,enquiryMailto(f,payload));
         }
-      }).catch(function(){
+      }).catch(function(err){
+        clearTimeout(timer);
+        if(err.name==="AbortError"){
+          f.removeEventListener("submit",f.onsubmit);
+          f.onsubmit=null;
+          f.submit();
+          return;
+        }
         if(status) enquiryFailed(status,enquiryMailto(f,payload));
       }).then(function(){
         if(button) button.disabled=false;
