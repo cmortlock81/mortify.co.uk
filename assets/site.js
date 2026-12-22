@@ -107,7 +107,9 @@
         var msg=body&&body.message?String(body.message):"";
         var held=msg.toLowerCase().indexOf("activation")!==-1;
         if(ok||held){
-          if(status) status.textContent="Sent. We'll reply to the email address you gave.";
+          var next=f.querySelector("input[name=_next]");
+          if(next&&next.value) location.href=next.value;
+          else if(status) status.textContent="Sent. We'll reply to the email address you gave.";
           f.reset();
         }else if(status){
           enquiryFailed(status,enquiryMailto(f,payload));
