@@ -82,6 +82,9 @@ form,.panel{display:grid;gap:14px;background:var(--surface);color:var(--ink);pad
 label{font-weight:600;font-size:15px;display:grid;gap:6px}
 input,textarea,select{font:400 16px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
 textarea{min-height:110px;resize:vertical}
+fieldset.agents{border:0;margin:0;padding:0;display:grid;gap:8px}
+fieldset.agents legend{font-weight:600;font-size:15px}
+fieldset.agents .note{margin:0}
 .pick{display:flex;flex-wrap:wrap;gap:8px}
 .pick label{display:flex;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-weight:500;cursor:pointer}
 .pick input{width:auto}
